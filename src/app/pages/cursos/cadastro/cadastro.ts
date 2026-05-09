@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CursoCadastroRequest } from '../../../models/curso.model';
 import { CursoService } from '../../../services/curso.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro',
@@ -11,7 +12,7 @@ import { CursoService } from '../../../services/curso.service';
 })
 export class CursoCadastroComponent {
 
-  constructor(private cursoService: CursoService){}
+  constructor(private cursoService: CursoService,private router:Router){}
 
   // representação dos campos da tela
   form: CursoCadastroRequest = {
@@ -23,6 +24,7 @@ cadastrar(): void{
   this.cursoService.cadastrar(this.form).subscribe({
     next: (response) => {
       alert("Curso cadastrado com sucesso")
+      this.router.navigate(["/cursos"])
     }
   })
 }

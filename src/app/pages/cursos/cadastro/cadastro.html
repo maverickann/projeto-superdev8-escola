@@ -1,13 +1,45 @@
-<h3>Cadastro de Cursos</h3>
+<section class="min-h-[calc(100vh-5rem)] bg-zinc-100 p-8">
+    <div class="mx-auto max-w-3xl">
+        <div class="mb-8">
+            <h3 class="text-3xl font-bold text-zinc-950">Cadastro de Cursos</h3>
+            <p class="mt-2 text-sm text-zinc-600">
+                Preencha as informações abaixo para cadastrar um novo curso.
+            </p>
+        </div>
 
-<div>
-    <label for="nome">Nome do Curso</label>
-    <input type="text" id="campo-nome" [(ngModel)]="form.nome">
-</div>
+        <div class="rounded-2xl border border-zinc-200 bg-white p-8 shadow-lg">
+            <div class="grid gap-6">
+                <div>
+                    <label for="campo-nome" class="mb-2 block text-sm font-semibold text-zinc-800">
+                        Nome do curso
+                    </label>
 
-<div>
-    <label for="campo-sigla">Sigla do Curso</label>
-    <input type="text" id="sigla" [(ngModel)]="form.sigla">
-</div>
+                    <input type="text" id="campo-nome" [(ngModel)]="form.nome"
+                        placeholder="Ex: Desenvolvimento de Sistemas"
+                        class="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-red-600 focus:ring-4 focus:ring-red-600/10" />
+                </div>
 
-<button (click)="cadastrar()">Salvar</button>
+                <div>
+                    <label for="campo-sigla" class="mb-2 block text-sm font-semibold text-zinc-800">
+                        Sigla
+                    </label>
+
+                    <input type="text" id="campo-sigla" [(ngModel)]="form.sigla" placeholder="Ex: DS"
+                        class="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm uppercase text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-red-600 focus:ring-4 focus:ring-red-600/10" />
+                </div>
+            </div>
+
+            <div class="mt-8 flex items-center justify-end gap-3 border-t border-zinc-200 pt-6">
+                <button type="button"
+                    class="rounded-xl border border-zinc-300 px-5 py-3 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-100">
+                    Cancelar
+                </button>
+
+                <button type="button" (click)="cadastrar()"
+                    class="rounded-xl bg-red-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-600/30">
+                    Salvar curso
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
