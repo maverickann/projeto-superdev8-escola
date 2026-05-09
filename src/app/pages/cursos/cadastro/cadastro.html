@@ -1,0 +1,13 @@
+<h3>Cadastro de Cursos</h3>
+
+<div>
+    <label for="nome">Nome do Curso</label>
+    <input type="text" id="campo-nome" [(ngModel)]="form.nome">
+</div>
+
+<div>
+    <label for="campo-sigla">Sigla do Curso</label>
+    <input type="text" id="sigla" [(ngModel)]="form.sigla">
+</div>
+
+<button (click)="cadastrar()">Salvar</button>
